@@ -1,16 +1,52 @@
-It’s a web-based code analysis tool that explains how Python code works.
+# CodeAssistX
 
-The main purpose of this project is to help users understand Python code more clearly  its internal structure and generating an AI explanation.
+**Live demo:** https://code-assist-x-frontend.vercel.app/
 
-Our system has two main parts: a frontend built with React, and a backend built with FastAPI. When the user writes Python code and clicks Run, the frontend sends the code to the backend.
+A web-based code analysis tool that explains how Python code works.
+It helps users understand the internal structure of their code and
+generates an AI explanation in natural language.
 
-The backend performs four things:
-It generates the AST, which is the abstract syntax tree.
-It creates a flowchart using Mermaid.
-It produces a trace log, showing the analysis steps.
-And it generates an AI explanation using OpenAI to describe the code in natural language.
+## Features
 
-The frontend is deployed on Vercel and the backend on Render, so the whole project runs entirely in the cloud and works on any device.
+When you write Python code and click **Run**, the frontend sends it to
+the backend, which:
 
-The system is a bit slow to respond when it first starts. This is because we're using a free backend deployment system, so it suspends after one minute of inactivity. It becomes active again within a minute or two when you press the "run" button. Website link is below.
-Website link: https://code-assist-x-frontend.vercel.app/
+- generates the AST (abstract syntax tree)
+- creates a flowchart using Mermaid
+- produces a trace log
+- generates an explanation of the code using OpenAI
+
+## Tech
+
+- **Frontend:** React, Vite, Monaco Editor (deployed on Vercel)
+- **Backend:** Python, FastAPI, OpenAI API (deployed on Render)
+
+> The backend runs on a free plan and sleeps when it is not used.
+> The first request can take a minute or two.
+
+## Run locally
+
+Backend:
+
+```sh
+cd backend
+export OPENAI_API_KEY=your_key   # required, the backend does not start without it
+bash run_backend.sh
+```
+
+Frontend, in a second terminal:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend calls the deployed backend by default. To use your local
+one, change the URL in `frontend/src/App.jsx` to
+`http://localhost:8000/analyze`.
+
+## Security note
+
+The backend executes the submitted Python code without a sandbox.
+Run it only on your own machine, with code you trust.
